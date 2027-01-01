@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>StudyStreak – Demo</title>
 <meta name="claude:search" content="Lern-Tracker für ZHAW-Studierende: Lernsessions erfassen, Fächer nach Studiengang auswählen, Serien, Level, Prüfungen und Statistik ansehen. Mobile Web-App in Blau und Weiss, läuft ohne Login im Browser.">
+<!-- BESUCHERSTATISTIK (Clicky), siehe datenschutz.html -->
+<script>
+{
+const CLICKY_ID = '101517109';
+let aus = false;
+try { aus = !!localStorage.getItem('statistik-aus'); } catch {}
+if (CLICKY_ID && !aus) {
+  const s = document.createElement('script');
+  s.async = true;
+  s.dataset.id = CLICKY_ID;
+  s.src = 'https://static.getclicky.com/js';
+  document.head.appendChild(s);
+}
+}
+</script>
 <style>
 :root{--p:#3A5ACC;--pl:#e8edfa;--bg:#F7F8FB;--s:#fff;--b:#dfe3ea;--t:#111827;--m:#5b6473;--r:#c22c3b;--g:#1d7f36;--o:#b85f00;color-scheme:light}
 *{box-sizing:border-box}
@@ -81,7 +96,7 @@ const sorted=()=>[...D.ses].sort((a,b)=>b.d.localeCompare(a.d));
 const V={
 home(){const s=streak(),t=total(),x=t%300,w=D.ses.filter(a=>a.d>=montag()).reduce((a,b)=>a+b.min,0),ex=D.ex.filter(e=>e.d>=day(0)).sort((a,b)=>a.d.localeCompare(b.d)).slice(0,3);
 return`<h1>${D.ses.some(a=>a.d===day(0))?'Heute schon gelernt. Stark!':'Heute noch nichts gelernt'}</h1>
-<p class="mut">Demo: Deine Eingaben bleiben nur in diesem Browser.</p>
+<p class="mut">Demo: Deine Eingaben bleiben nur in diesem Browser. <a href="datenschutz.html">Datenschutz und Besucherstatistik</a></p>
 ${D.demo?'<div class="note">Du siehst Beispieldaten. <button data-a="leer" style="margin-top:8px">Löschen und selbst starten</button></div>':''}
 <button class="pri" data-go="neu">Session erfassen</button>
 <div class="kpi"><div><b>🔥 ${s.c}</b>${s.c===1?'Tag':'Tage'} Streak</div><div><b>${D.ses.length}</b>${D.ses.length===1?'Session':'Sessions'}</div><div><b>${Math.floor(t/300)+1}</b>Level</div></div>
