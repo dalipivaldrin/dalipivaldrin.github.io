@@ -95,7 +95,7 @@ footer a{display:inline-block;padding:6px 0}
     <label for="name">Name</label>
     <input id="name" name="name" autocomplete="name" maxlength="80" required>
     <label for="email" id="email-label">E-Mail</label>
-    <input id="email" name="email" type="email" autocomplete="email" maxlength="120">
+    <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required>
     <label for="nachricht">Nachricht</label>
     <textarea id="nachricht" name="message" rows="5" maxlength="1500" required></textarea>
     <div class="falle" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1"></div>
@@ -109,26 +109,14 @@ footer a{display:inline-block;padding:6px 0}
 <footer>Telefon: <a href="tel:+41789089505">078 908 95 05</a><br>© 2027 Valdrin Dalipi · <a href="datenschutz.html">Datenschutz und Besucherstatistik</a></footer>
 </div>
 <script>
-// Kontaktformular. Mit Web3Forms-Schlüssel kommt die Nachricht per E-Mail, ohne Schlüssel öffnet sich eine fertige SMS.
+// Kontaktformular: Web3Forms schickt die Nachricht per E-Mail weiter. Der Schlüssel ist öffentlich gedacht.
 {
-const FORM_KEY = '';
+const FORM_KEY = 'e52bcee4-d141-459b-987f-3f230e5966c0';
 const $ = id => document.getElementById(id);
-if (FORM_KEY) { $('email').required = true; }
-else {
-  $('email-label').textContent = 'E-Mail (optional)';
-  $('senden').textContent = 'Als SMS senden';
-  $('hinweis').textContent = 'Fragen zu einem Projekt? Schreib mir hier, dann öffnet sich deine Nachrichten-App mit dem fertigen Text. Am Computer ruf mich am besten an.';
-}
 $('formular').addEventListener('submit', async e => {
   e.preventDefault();
   const f = e.target, d = Object.fromEntries(new FormData(f));
   if (d.botcheck) return;
-  if (!FORM_KEY) {
-    const text = `${d.message}\n\n${d.name}${d.email ? ', ' + d.email : ''}`;
-    $('status').textContent = 'Tippe in deiner Nachrichten-App noch auf Senden. Hat sich nichts geöffnet? Meine Nummer steht ganz unten.';
-    location.href = 'sms:+41789089505?&body=' + encodeURIComponent(text);
-    return;
-  }
   $('senden').disabled = true; $('status').textContent = 'Wird gesendet …';
   try {
     const r = await fetch('https://api.web3forms.com/submit', { method: 'POST',
