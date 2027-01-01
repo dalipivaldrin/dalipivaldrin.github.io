@@ -43,6 +43,15 @@ h3{margin:0 0 4px;font-size:1.25rem}
 li p{margin:0;max-width:38em}
 .tech{color:var(--soft);font-size:.92rem;margin-top:6px}
 footer{padding:24px 0 48px;color:var(--soft);font-size:.9rem;border-top:1px solid var(--line)}
+form{max-width:34em}
+label{display:block;font-weight:600;margin:18px 0 6px}
+input,textarea{width:100%;padding:12px;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--soft);border-radius:6px}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+#senden{margin-top:20px}#senden:disabled{opacity:.6}
+#status{font-weight:600;min-height:1.6em;margin:12px 0 0}
+.klein{font-size:.9rem;color:var(--soft);margin:4px 0 0}
+.falle{position:absolute;left:-9999px}
+footer a{display:inline-block;padding:6px 0}
 </style>
 </head>
 <body>
@@ -60,9 +69,9 @@ footer{padding:24px 0 48px;color:var(--soft);font-size:.9rem;border-top:1px soli
 <section id="projekte">
   <h2>Projekte</h2>
   <ul>
-    <li><h3><a href="https://github.com/dalipivaldrin/jarvis">Jarvis</a></h3>
-      <p>Persönlicher KI-Sprachassistent für macOS. Er steuert den Mac, führt Notizen und hat ein Gedächtnis.</p>
-      <p class="tech">Python, Claude API</p></li>
+    <li><h3><a href="https://github.com/dalipivaldrin/tagesfunke">Tagesfunke</a></h3>
+      <p>Widget für den iPhone-Sperrbildschirm mit rund 1000 Sprüchen in zwölf Sprachen.</p>
+      <p class="tech">JavaScript, Scriptable</p></li>
     <li><h3><a href="https://github.com/dalipivaldrin/studystreak">StudyStreak</a></h3>
       <p>Web-App, mit der Studierende ihre Lernzeit schnell erfassen.</p>
       <p class="tech">SvelteKit, MongoDB</p>
@@ -73,20 +82,65 @@ footer{padding:24px 0 48px;color:var(--soft);font-size:.9rem;border-top:1px soli
     <li><h3><a href="https://github.com/dalipivaldrin/crypto-bot-backtest-study">Crypto-Bot-Backtest-Studie</a></h3>
       <p>Untersuchung von Krypto-Trading-Bots mit Hypothesen, Train/Test-Split und Auswertung.</p>
       <p class="tech">Python, Freqtrade</p></li>
-    <li><h3><a href="https://github.com/dalipivaldrin/tagesfunke">Tagesfunke</a></h3>
-      <p>Widget für den iPhone-Sperrbildschirm mit rund 1000 Sprüchen in zwölf Sprachen.</p>
-      <p class="tech">JavaScript, Scriptable</p></li>
+    <li><h3><a href="https://github.com/dalipivaldrin/jarvis">Jarvis</a></h3>
+      <p>Persönlicher KI-Sprachassistent für macOS. Er steuert den Mac, führt Notizen und hat ein Gedächtnis.</p>
+      <p class="tech">Python, Claude API</p></li>
   </ul>
 </section>
 
 <section id="kontakt">
   <h2>Kontakt</h2>
-  <p>Fragen zu einem Projekt? Ruf mich an oder schreib mir.</p>
-  <a class="btn main" href="tel:+41789089505">078 908 95 05</a>
+  <p id="hinweis">Fragen zu einem Projekt? Schreib mir eine Nachricht.</p>
+  <form id="formular">
+    <label for="name">Name</label>
+    <input id="name" name="name" autocomplete="name" maxlength="80" required>
+    <label for="email" id="email-label">E-Mail</label>
+    <input id="email" name="email" type="email" autocomplete="email" maxlength="120">
+    <label for="nachricht">Nachricht</label>
+    <textarea id="nachricht" name="message" rows="5" maxlength="1500" required></textarea>
+    <div class="falle" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1"></div>
+    <button class="btn main" id="senden">Nachricht senden</button>
+    <p id="status" role="status"></p>
+    <p class="klein">Was mit deinen Angaben passiert, steht im <a href="datenschutz.html">Datenschutz</a>.</p>
+  </form>
 </section>
 
 </main>
-<footer>© 2027 Valdrin Dalipi · <a href="datenschutz.html">Datenschutz und Besucherstatistik</a></footer>
+<footer>Telefon: <a href="tel:+41789089505">078 908 95 05</a><br>© 2027 Valdrin Dalipi · <a href="datenschutz.html">Datenschutz und Besucherstatistik</a></footer>
 </div>
+<script>
+// Kontaktformular. Mit Web3Forms-Schlüssel kommt die Nachricht per E-Mail, ohne Schlüssel öffnet sich eine fertige SMS.
+{
+const FORM_KEY = '';
+const $ = id => document.getElementById(id);
+if (FORM_KEY) { $('email').required = true; }
+else {
+  $('email-label').textContent = 'E-Mail (optional)';
+  $('senden').textContent = 'Als SMS senden';
+  $('hinweis').textContent = 'Fragen zu einem Projekt? Schreib mir hier, dann öffnet sich deine Nachrichten-App mit dem fertigen Text. Am Computer ruf mich am besten an.';
+}
+$('formular').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target, d = Object.fromEntries(new FormData(f));
+  if (d.botcheck) return;
+  if (!FORM_KEY) {
+    const text = `${d.message}\n\n${d.name}${d.email ? ', ' + d.email : ''}`;
+    $('status').textContent = 'Tippe in deiner Nachrichten-App noch auf Senden. Hat sich nichts geöffnet? Meine Nummer steht ganz unten.';
+    location.href = 'sms:+41789089505?&body=' + encodeURIComponent(text);
+    return;
+  }
+  $('senden').disabled = true; $('status').textContent = 'Wird gesendet …';
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ ...d, access_key: FORM_KEY, subject: 'Nachricht über deine Webseite', from_name: 'Projekt-Webseite' }) });
+    const a = await r.json();
+    if (!r.ok || !a.success) throw 0;
+    f.reset(); $('status').textContent = 'Danke, deine Nachricht ist angekommen.';
+  } catch { $('status').textContent = 'Das hat nicht geklappt. Versuch es nochmals oder ruf mich an: 078 908 95 05.'; }
+  $('senden').disabled = false;
+});
+}
+</script>
 </body>
 </html>
