@@ -1,0 +1,64 @@
+/* Schriften liegen im eigenen Repo, damit keine Besucherdaten an Google gehen. */
+@font-face{font-family:Bodoni;src:url(schriften/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Hanken;src:url(schriften/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--gruen:#12342b;--tief:#0c271f;--hell:#eff4f0;--sanft:#b3c8bd;--linie:#36594d;--papier:#e3eae5;--tinte:#10291f;--rand:clamp(22px,6vw,88px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--gruen);color:var(--hell);font:400 1.0625rem/1.65 Hanken,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Bodoni,Georgia,serif;font-optical-sizing:auto;font-weight:450;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit;text-underline-offset:.28em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.innen{max-width:1320px;margin:auto;padding-inline:var(--rand)}
+.leiste{display:flex;justify-content:flex-end;gap:clamp(20px,4vw,40px);padding-block:26px}
+.leiste a{text-decoration:none;padding:8px 0}.leiste a:hover{text-decoration:underline}
+.auftakt{padding-block:clamp(56px,15vh,150px) clamp(64px,13vh,130px)}
+h1{font-size:clamp(4.3rem,19.5vw,15.5rem);line-height:.88;letter-spacing:-.035em;margin-left:-.03em}
+h1 span{display:block}
+.auftakt p{font-size:clamp(1.15rem,1.9vw,1.45rem);line-height:1.55;max-width:33em;margin-top:clamp(36px,5vw,64px);color:var(--sanft)}
+.schau{background:var(--tief);padding-block:clamp(64px,9vw,130px);overflow:hidden}
+h2{font-size:clamp(2.5rem,6.2vw,5rem);line-height:1.02;letter-spacing:-.025em}
+h2 a{text-decoration:none}h2 a:hover{text-decoration:underline}
+.kopf{display:grid;grid-template-columns:1.25fr 1fr;gap:28px clamp(32px,7vw,110px);align-items:end}
+.kopf p{color:var(--sanft);max-width:30em}
+.knopf{display:inline-block;margin-top:24px;padding:14px 26px;border:1px solid var(--hell);background:var(--hell);color:var(--tinte);font:600 1rem/1.3 Hanken,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.knopf:hover{background:transparent;color:var(--hell)}
+.reihe{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(14px,2vw,30px);margin-top:clamp(44px,6vw,84px);margin-bottom:0;padding:6px 0;list-style:none}
+.reihe a{display:block;text-decoration:none}
+.reihe img{display:block;width:100%;height:auto;border-radius:14px}
+.reihe span{display:block;padding-top:14px}
+.reihe a:hover span{text-decoration:underline;text-underline-offset:.28em}
+.weitere{padding-block:clamp(64px,9vw,130px)}
+.liste{list-style:none;margin:0;padding:0}
+.liste li{display:grid;grid-template-columns:1.25fr 1fr;gap:12px clamp(32px,7vw,110px);padding-block:clamp(30px,4vw,50px);border-top:1px solid var(--linie)}
+.liste li:last-child{border-bottom:1px solid var(--linie)}
+h3{font-size:clamp(1.95rem,3.9vw,3.1rem);line-height:1.08;letter-spacing:-.018em}
+.liste p{max-width:32em}.liste .tech{color:var(--sanft);margin-top:6px}
+.wege{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:12px}.wege a{padding:6px 0}
+.wege a:hover{text-decoration-thickness:2px}
+.kontakt{background:var(--papier);color:var(--tinte);padding-block:clamp(64px,9vw,130px)}
+.spalten{display:grid;grid-template-columns:1fr 1.1fr;gap:48px clamp(40px,8vw,130px)}
+.kontakt h2{margin-bottom:26px}.kontakt .text p{max-width:28em;margin-top:14px}
+.tel{display:inline-block;font:450 clamp(1.9rem,3.4vw,2.7rem)/1.2 Bodoni,Georgia,serif;font-feature-settings:"lnum";letter-spacing:-.01em;text-decoration:none;margin-top:10px;white-space:nowrap}
+.tel:hover{text-decoration:underline}
+label{display:block;font-weight:600;margin-top:26px}form label:first-child{margin-top:0}
+input,textarea{display:block;width:100%;padding:10px 0;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid #567065;border-radius:0}
+textarea{resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--tinte);box-shadow:0 1px 0 var(--tinte)}
+.kontakt .knopf{background:var(--gruen);border-color:var(--gruen);color:var(--hell);margin-top:32px}
+.kontakt .knopf:hover{background:transparent;color:var(--tinte)}.knopf:disabled{opacity:.6}
+#status{font-weight:600;min-height:1.65em;margin-top:14px}
+.klein{font-size:.95rem}.falle{position:absolute;left:-9999px}
+footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px;padding-block:34px;color:var(--sanft)}
+footer a{padding:4px 0}
+.recht{padding-block:40px 110px}.recht h1{font-size:clamp(2.9rem,9vw,6rem);line-height:1;margin-bottom:44px}
+.recht p{max-width:40em;margin-top:22px}
+@media(max-width:800px){
+.kopf,.liste li,.spalten{grid-template-columns:1fr}
+.reihe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--rand);margin-inline:calc(var(--rand)*-1);padding-inline:var(--rand);scrollbar-width:none}
+.reihe::-webkit-scrollbar{display:none}
+.reihe li{flex:0 0 58vw;max-width:260px;scroll-snap-align:start}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Bei kleineren Grössen kräftigere Haarlinien */
+h2{font-variation-settings:"opsz" 28}
+h3,.tel{font-variation-settings:"opsz" 14}
+@media(max-width:800px){h1{font-size:23.5vw;font-variation-settings:"opsz" 40}h2{font-variation-settings:"opsz" 18}.recht h1{font-size:13vw}}

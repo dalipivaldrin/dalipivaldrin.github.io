@@ -5,85 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Valdrin Dalipi – Projekte</title>
 <meta name="description" content="Projekte von Valdrin Dalipi, Student der Wirtschaftsinformatik an der ZHAW.">
-
-
-<style>
-:root{--bg:#f3f6f4;--ink:#14231d;--soft:#50625a;--line:#c9d4ce;--accent:#0b6b4b;--on:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#101814;--ink:#e8f0ec;--soft:#a0b2a9;--line:#2c3a33;--accent:#6fd3a8;--on:#0c1511}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:860px;margin:auto;padding:0 20px}
-a{color:var(--accent)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-header{padding:72px 0 56px}
-h1{font-size:clamp(2.6rem,11vw,5.2rem);line-height:1;letter-spacing:-.04em;margin:0 0 24px}
-header p{font-size:1.2rem;max-width:34em;margin:0 0 28px;color:var(--soft)}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-block;padding:12px 20px;border-radius:6px;border:1px solid var(--accent);text-decoration:none;font:inherit;font-weight:600;background:none;color:var(--accent);cursor:pointer}
-.btn.main{background:var(--accent);color:var(--on)}
-h2{font-size:1.5rem;letter-spacing:-.02em;margin:0 0 12px}
-section{padding:40px 0;border-top:1px solid var(--line)}
-ul{list-style:none;margin:0;padding:0}
-li{padding:22px 0;border-bottom:1px solid var(--line)}
-li:last-child{border:0}
-h3{margin:0 0 4px;font-size:1.25rem}
-li p{margin:0;max-width:38em}
-.tech{color:var(--soft);font-size:.92rem;margin-top:6px}
-footer{padding:24px 0 48px;color:var(--soft);font-size:.9rem;border-top:1px solid var(--line)}
-form{max-width:34em}
-label{display:block;font-weight:600;margin:18px 0 6px}
-input,textarea{width:100%;padding:12px;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--soft);border-radius:6px}
-input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
-#senden{margin-top:20px}#senden:disabled{opacity:.6}
-#status{font-weight:600;min-height:1.6em;margin:12px 0 0}
-.klein{font-size:.9rem;color:var(--soft);margin:4px 0 0}
-.falle{position:absolute;left:-9999px}
-footer a{display:inline-block;padding:6px 0}
-.links{display:flex;flex-wrap:wrap;gap:2px 18px}.links a{padding:6px 0}
-</style>
+<meta name="theme-color" content="#12342b">
+<link rel="preload" href="schriften/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
 </head>
 <body>
-<div class="wrap">
-<header>
-  <h1>Valdrin Dalipi</h1>
-  <p>Ich studiere Wirtschaftsinformatik an der ZHAW mit Schwerpunkt Data Science und baue eigene Software, vom Sprachassistenten bis zur Lern-App.</p>
-  <div class="btns">
-    <a class="btn main" href="#projekte">Projekte ansehen</a>
-    <a class="btn" href="https://github.com/dalipivaldrin">GitHub</a>
+<header class="innen">
+  <nav class="leiste" aria-label="Hauptnavigation"><a href="#projekte">Projekte</a><a href="#kontakt">Kontakt</a><a href="https://github.com/dalipivaldrin">GitHub</a></nav>
+  <div class="auftakt">
+    <h1><span>Valdrin</span> <span>Dalipi</span></h1>
+    <p>Ich studiere Wirtschaftsinformatik an der ZHAW mit Schwerpunkt Data Science und baue eigene Software, vom Sprachassistenten bis zur Lern-App.</p>
   </div>
 </header>
-
 <main>
-<section id="projekte">
-  <h2>Projekte</h2>
-  <ul>
-    <li><h3><a href="webseiten/index.html">Drini IT Solutions</a></h3>
-      <p>Moderne Webseiten für kleine Betriebe. Fünf Beispiele mit Terminkalender zum Ausprobieren:</p>
-      <p class="links"><a href="webseiten/barber.html">Barber</a> <a href="webseiten/coiffure.html">Coiffeur</a> <a href="webseiten/nails.html">Nagelstudio</a> <a href="webseiten/beauty.html">Kosmetik</a> <a href="webseiten/fahrschule.html">Fahrschule</a></p>
-      <p class="tech">HTML, CSS, JavaScript</p></li>
-    <li><h3><a href="https://github.com/dalipivaldrin/tagesfunke">Tagesfunke</a></h3>
-      <p>Widget für den iPhone-Sperrbildschirm mit rund 1000 Sprüchen in zwölf Sprachen.</p>
-      <p class="tech">JavaScript, Scriptable</p></li>
-    <li><h3><a href="https://github.com/dalipivaldrin/studystreak">StudyStreak</a></h3>
-      <p>Web-App, mit der Studierende ihre Lernzeit schnell erfassen.</p>
-      <p class="tech">SvelteKit, MongoDB</p>
-      <p><a href="studystreak.html">Demo direkt ausprobieren</a></p></li>
-    <li><h3><a href="https://github.com/dalipivaldrin/helpdesk-ticketsystem">Helpdesk-Ticketsystem</a></h3>
-      <p>Kleines Ticketsystem für den 1st-Level-Support, das komplett im Browser läuft.</p>
-      <p class="tech">JavaScript</p></li>
-    <li><h3><a href="https://github.com/dalipivaldrin/crypto-bot-backtest-study">Crypto-Bot-Backtest-Studie</a></h3>
-      <p>Untersuchung von Krypto-Trading-Bots mit Hypothesen, Train/Test-Split und Auswertung.</p>
-      <p class="tech">Python, Freqtrade</p></li>
-    <li><h3><a href="https://github.com/dalipivaldrin/jarvis">Jarvis</a></h3>
-      <p>Persönlicher KI-Sprachassistent für macOS. Er steuert den Mac, führt Notizen und hat ein Gedächtnis.</p>
-      <p class="tech">Python, Claude API</p></li>
+<section class="schau" id="projekte"><div class="innen">
+  <div class="kopf">
+    <h2><a href="webseiten/index.html">Drini IT Solutions</a></h2>
+    <div><p>Moderne Webseiten für kleine Betriebe. Fünf Beispiele mit Terminkalender zum Ausprobieren.</p>
+    <a class="knopf" href="webseiten/index.html">Projekt ansehen</a></div>
+  </div>
+  <ul class="reihe" aria-label="Beispiel-Webseiten">
+    <li><a href="webseiten/barber.html"><img src="bilder/barber.webp" width="624" height="1280" alt="" loading="lazy"><span>Barber</span></a></li>
+    <li><a href="webseiten/coiffure.html"><img src="bilder/coiffure.webp" width="624" height="1280" alt="" loading="lazy"><span>Coiffeur</span></a></li>
+    <li><a href="webseiten/nails.html"><img src="bilder/nails.webp" width="624" height="1280" alt="" loading="lazy"><span>Nagelstudio</span></a></li>
+    <li><a href="webseiten/beauty.html"><img src="bilder/beauty.webp" width="624" height="1280" alt="" loading="lazy"><span>Kosmetik</span></a></li>
+    <li><a href="webseiten/fahrschule.html"><img src="bilder/fahrschule.webp" width="624" height="1280" alt="" loading="lazy"><span>Fahrschule</span></a></li>
   </ul>
-</section>
-
-<section id="kontakt">
-  <h2>Kontakt</h2>
-  <p id="hinweis">Haben Sie Fragen zu einem Projekt? Schreiben Sie mir gerne eine Nachricht.</p>
-  <p>Bei dringenden Anliegen erreichen Sie mich telefonisch unter <a href="tel:+41789089505" style="white-space:nowrap">078 908 95 05</a>, Montag bis Samstag von 08:00 bis 20:00 Uhr.</p>
+</div></section>
+<section class="weitere" aria-label="Weitere Projekte"><div class="innen">
+  <ul class="liste">
+    <li><h3>Tagesfunke</h3><div>
+      <p>Widget für den iPhone-Sperrbildschirm mit rund 1000 Sprüchen in zwölf Sprachen.</p><p class="tech">JavaScript, Scriptable</p>
+      <p class="wege"><a href="https://github.com/dalipivaldrin/tagesfunke" aria-label="Tagesfunke: Code auf GitHub">Code auf GitHub</a></p></div></li>
+    <li><h3>StudyStreak</h3><div>
+      <p>Web-App, mit der Studierende ihre Lernzeit schnell erfassen.</p><p class="tech">SvelteKit, MongoDB</p>
+      <p class="wege"><a href="studystreak.html">Demo ausprobieren</a><a href="https://github.com/dalipivaldrin/studystreak" aria-label="StudyStreak: Code auf GitHub">Code auf GitHub</a></p></div></li>
+    <li><h3>Helpdesk-Ticketsystem</h3><div>
+      <p>Kleines Ticketsystem für den 1st-Level-Support, das komplett im Browser läuft.</p><p class="tech">JavaScript</p>
+      <p class="wege"><a href="https://github.com/dalipivaldrin/helpdesk-ticketsystem" aria-label="Helpdesk-Ticketsystem: Code auf GitHub">Code auf GitHub</a></p></div></li>
+    <li><h3>Crypto-Bot-Backtest-Studie</h3><div>
+      <p>Untersuchung von Krypto-Trading-Bots mit Hypothesen, Train/Test-Split und Auswertung.</p><p class="tech">Python, Freqtrade</p>
+      <p class="wege"><a href="https://github.com/dalipivaldrin/crypto-bot-backtest-study" aria-label="Crypto-Bot-Backtest-Studie: Code auf GitHub">Code auf GitHub</a></p></div></li>
+    <li><h3>Jarvis</h3><div>
+      <p>Persönlicher KI-Sprachassistent für macOS. Er steuert den Mac, führt Notizen und hat ein Gedächtnis.</p><p class="tech">Python, Claude API</p>
+      <p class="wege"><a href="https://github.com/dalipivaldrin/jarvis" aria-label="Jarvis: Code auf GitHub">Code auf GitHub</a></p></div></li>
+  </ul>
+</div></section>
+<section class="kontakt" id="kontakt"><div class="innen spalten">
+  <div class="text">
+    <h2>Kontakt</h2>
+    <p>Haben Sie Fragen zu einem Projekt? Schreiben Sie mir gerne eine Nachricht.</p>
+    <p>Bei dringenden Anliegen erreichen Sie mich telefonisch von Montag bis Samstag, 08:00 bis 20:00 Uhr.</p>
+    <a class="tel" href="tel:+41789089505">078 908 95 05</a>
+  </div>
   <form id="formular">
     <label for="name">Name</label>
     <input id="name" name="name" autocomplete="name" maxlength="80" required>
@@ -92,15 +66,13 @@ footer a{display:inline-block;padding:6px 0}
     <label for="nachricht">Nachricht</label>
     <textarea id="nachricht" name="message" rows="5" maxlength="1500" required></textarea>
     <div class="falle" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1"></div>
-    <button class="btn main" id="senden">Nachricht senden</button>
+    <button class="knopf" id="senden">Nachricht senden</button>
     <p id="status" role="status"></p>
     <p class="klein">Was mit Ihren Angaben passiert, steht im <a href="datenschutz.html">Datenschutz</a>.</p>
   </form>
-</section>
-
+</div></section>
 </main>
-<footer>© 2027 Valdrin Dalipi · <a href="datenschutz.html">Datenschutz</a></footer>
-</div>
+<footer><div class="innen"><span>© 2027 Valdrin Dalipi</span><a href="datenschutz.html">Datenschutz</a></div></footer>
 <script>
 // Kontaktformular: Web3Forms schickt die Nachricht per E-Mail weiter. Der Schlüssel ist öffentlich gedacht.
 {
