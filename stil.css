@@ -1,7 +1,7 @@
 /* Schriften liegen im eigenen Repo, damit keine Besucherdaten an Google gehen. */
 @font-face{font-family:Bodoni;src:url(schriften/bodoni-moda.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:Hanken;src:url(schriften/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--gruen:#12342b;--tief:#0c271f;--hell:#eff4f0;--sanft:#b3c8bd;--linie:#36594d;--papier:#e3eae5;--tinte:#10291f;--rand:clamp(22px,6vw,88px)}
+:root{--gruen:#113324;--tief:#0a2318;--hell:#f3efe6;--sanft:#b9c9be;--linie:#8c733f66;--gold:#e3c68f;--metall:linear-gradient(160deg,#fbf0d9 0%,#e2c38a 34%,#a98549 62%,#e9d2a3 100%);--tinte:#14231a;--rand:clamp(22px,6vw,88px)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--gruen);color:var(--hell);font:400 1.0625rem/1.65 Hanken,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -75,3 +75,32 @@ h2{font-variation-settings:"opsz" 28}
 h3,.tel{font-variation-settings:"opsz" 14}
 @media(max-width:800px){h1{font-size:23.5vw;font-variation-settings:"opsz" 40}h2{font-variation-settings:"opsz" 18}.recht h1{font-size:13vw}}
 h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}
+
+/* Gold und Grün */
+.auftakt{position:relative;padding:0 0 clamp(56px,8vw,110px)}
+.auftakt .leiste{position:absolute;inset:0 0 auto;z-index:2}
+.auftakt h1{margin:0;font-size:0;line-height:0;letter-spacing:0}
+.auftakt h1 img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.auftakt .innen p{margin-top:0;color:var(--hell)}
+.leiste a:hover{color:var(--gold)}
+h2,.recht h1{background:var(--metall);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content;max-width:100%;padding-bottom:.14em;margin-bottom:-.14em}
+h2 a:hover{text-decoration:none}
+h3{color:var(--gold)}
+.wege a{text-decoration-color:var(--gold)}.wege a:hover{color:var(--gold)}
+.knopf,.kontakt .knopf{background:var(--metall);background-size:180% 180%;border:0;color:var(--tinte);padding:15px 30px;transition:background-position .5s}
+.knopf:hover,.kontakt .knopf:hover{background:var(--metall);background-size:180% 180%;background-position:100% 100%;color:var(--tinte)}
+.filter{background:var(--gruen)}
+.filter button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+.schau{background:linear-gradient(var(--tief),#0d2a1d)}
+.reihe img{border:5px solid #050b08;border-radius:18px;box-shadow:0 0 0 1px #a985498c,0 26px 40px -18px #000a}
+.reihe a:hover span{color:var(--gold)}
+.spiele img{border-radius:10px;border:5px solid #050b08;box-shadow:0 0 0 1px #a985498c,0 26px 40px -18px #000a}
+.kontakt{background:linear-gradient(150deg,#174230,var(--tief) 70%);color:var(--hell)}
+.kontakt .text p{color:var(--sanft)}
+.tel{color:var(--gold)}
+input,textarea{border-bottom-color:#b3935a}
+input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 1px 0 var(--gold)}
+.kontakt h2{margin-bottom:calc(26px - .14em)}.weitere h2{margin-bottom:calc(clamp(36px,5vw,64px) - .14em)}
+.recht h1{margin-bottom:44px}
+footer{background:var(--tief)}
+@media(prefers-reduced-motion:reduce){.knopf{transition:none}}
