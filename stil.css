@@ -74,3 +74,4 @@ footer a{padding:4px 0}
 h2{font-variation-settings:"opsz" 28}
 h3,.tel{font-variation-settings:"opsz" 14}
 @media(max-width:800px){h1{font-size:23.5vw;font-variation-settings:"opsz" 40}h2{font-variation-settings:"opsz" 18}.recht h1{font-size:13vw}}
+h3 a{text-decoration:none}h3 a:hover{text-decoration:underline}
