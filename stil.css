@@ -9,7 +9,7 @@ h1,h2,h3{font-family:Bodoni,Georgia,serif;font-optical-sizing:auto;font-weight:4
 p{margin:0}a{color:inherit;text-underline-offset:.28em;text-decoration-thickness:1px}
 a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:5px}
 .innen{max-width:1320px;margin:auto;padding-inline:var(--rand)}
-.leiste{display:flex;justify-content:flex-end;gap:clamp(20px,4vw,40px);padding-block:26px}
+.leiste{display:flex;justify-content:flex-end;gap:clamp(14px,4vw,40px);padding-block:26px}
 .leiste a{text-decoration:none;padding:8px 0}.leiste a:hover{text-decoration:underline}
 .auftakt{padding-block:clamp(56px,15vh,150px) clamp(64px,13vh,130px)}
 h1{font-size:clamp(4.3rem,19.5vw,15.5rem);line-height:.88;letter-spacing:-.035em;margin-left:-.03em}
@@ -27,6 +27,11 @@ h2 a{text-decoration:none}h2 a:hover{text-decoration:underline}
 .reihe img{display:block;width:100%;height:auto;border-radius:14px}
 .reihe span{display:block;padding-top:14px}
 .reihe a:hover span{text-decoration:underline;text-underline-offset:.28em}
+.spiele{padding-top:clamp(64px,9vw,130px)}
+.spiele ul{display:grid;grid-template-columns:1fr 1fr;gap:56px clamp(24px,4vw,60px);list-style:none;margin:clamp(36px,5vw,64px) 0 0;padding:0}
+.spiele .bild{display:block}.spiele img{display:block;width:100%;height:auto;aspect-ratio:15/8;object-fit:cover}
+.spiele h3{margin:26px 0 12px}.spiele p:not(.wege){max-width:32em}.spiele .tech{color:var(--sanft);margin-top:6px}
+.weitere h2{margin-bottom:clamp(36px,5vw,64px)}
 .weitere{padding-block:clamp(64px,9vw,130px)}
 .liste{list-style:none;margin:0;padding:0}
 .liste li{display:grid;grid-template-columns:1.25fr 1fr;gap:12px clamp(32px,7vw,110px);padding-block:clamp(30px,4vw,50px);border-top:1px solid var(--linie)}
@@ -53,7 +58,7 @@ footer a{padding:4px 0}
 .recht{padding-block:40px 110px}.recht h1{font-size:clamp(2.9rem,9vw,6rem);line-height:1;margin-bottom:44px}
 .recht p{max-width:40em;margin-top:22px}
 @media(max-width:800px){
-.kopf,.liste li,.spalten{grid-template-columns:1fr}
+.kopf,.liste li,.spalten,.spiele ul{grid-template-columns:1fr}
 .reihe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--rand);margin-inline:calc(var(--rand)*-1);padding-inline:var(--rand);scrollbar-width:none}
 .reihe::-webkit-scrollbar{display:none}
 .reihe li{flex:0 0 58vw;max-width:260px;scroll-snap-align:start}}
