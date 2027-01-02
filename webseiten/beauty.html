@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BELLE Studio – Beauty &amp; Kosmetik (Demo)</title>
+<meta name="description" content="Demo-Webseite für einen erfundenen Betrieb: Beauty &amp; Kosmetik. Gestaltet von Drini IT Solutions.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="demo.css">
+<style>:root{--bg:#fdfcfa;--panel:#f4efe9;--line:#ebe3d9;--text:#2b2620;--muted:#736859;--accent:#b89968;--accent-dk:#7d6035;--off:#cdc4b6;--grad:linear-gradient(145deg,#efe4d2,#e4d3bb);--shadow:rgba(184,153,104,.2);--head:Georgia,"Times New Roman",serif;--hw:400;--pill:999px;--radius:14px;--big:30px}</style>
+</head>
+<body>
+<div class="demo-ribbon">Demo für einen erfundenen Betrieb, gestaltet von Drini IT Solutions. <a href="../index.html">Zurück zu meinen Projekten</a></div>
+<header><div class="wrap"><nav>
+  <a href="#top" class="logo">BELLE <b>Studio</b></a>
+  <div class="nav-links" id="menu"><a href="#leistungen">Leistungen</a><a href="#warum">Über uns</a><a href="#info">Öffnungszeiten</a><a href="#buchen" class="book">Termin buchen</a></div>
+  <button class="menu-btn" id="mbtn" aria-label="Menü" aria-expanded="false" aria-controls="menu">☰</button>
+</nav></div></header>
+<main>
+<section id="top"><div class="wrap hero">
+  <div><div class="kick">Beauty &amp; Kosmetik · Winterthur</div><h1>Dein natürlicher <em>Glow.</em></h1><p>Augenbrauen, Wimpern und Gesichtsbehandlungen – professionell, sanft und abgestimmt auf dich. Fühl dich wohl in deiner Haut.</p>
+  <div class="btns"><a href="#buchen" class="btn btn-main">Termin buchen</a><a href="#leistungen" class="btn">Preise ansehen</a></div></div>
+  <div class="hero-visual" aria-hidden="true">💆‍♀️</div>
+</div></section>
+<section id="leistungen" class="alt"><div class="wrap">
+  <div class="sec-head"><div class="kick">Leistungen &amp; Preise</div><h2>Unsere Spezialitäten</h2></div>
+  <div class="three"><div class="card"><div class="ic">🪞</div><h3>Augenbrauen</h3><div class="row"><span>Zupfen &amp; Formen</span><b>CHF 30</b></div><div class="row"><span>Färben</span><b>CHF 25</b></div><div class="row"><span>Browlifting</span><b>CHF 75</b></div><div class="row"><span>Microblading</span><b>CHF 290</b></div></div><div class="card"><div class="ic">👁️</div><h3>Wimpern</h3><div class="row"><span>Wimpernlifting</span><b>CHF 85</b></div><div class="row"><span>Lifting &amp; Färben</span><b>CHF 105</b></div><div class="row"><span>Extensions (Neu)</span><b>CHF 130</b></div><div class="row"><span>Auffüllen</span><b>CHF 70</b></div></div><div class="card"><div class="ic">✨</div><h3>Gesicht</h3><div class="row"><span>Klassisches Facial</span><b>CHF 95</b></div><div class="row"><span>Tiefenreinigung</span><b>CHF 120</b></div><div class="row"><span>Peeling</span><b>CHF 90</b></div><div class="row"><span>Anti-Aging</span><b>CHF 140</b></div></div></div>
+</div></section>
+<section id="warum"><div class="wrap">
+  <div class="sec-head"><div class="kick">Unser Studio</div><h2>Warum BELLE</h2></div>
+  <div class="three"><div class="feat"><div class="ic">🌿</div><h3>Sanfte Produkte</h3><p>Hochwertige, hautfreundliche Marken für jeden Hauttyp.</p></div><div class="feat"><div class="ic">🎓</div><h3>Ausgebildet</h3><p>Zertifizierte Behandlungen mit ruhiger, sicherer Hand.</p></div><div class="feat"><div class="ic">💛</div><h3>Beratung inklusive</h3><p>Wir hören zu und finden, was wirklich zu dir passt.</p></div></div>
+</div></section>
+<section id="info" class="alt"><div class="wrap info">
+  <div class="box"><h3>Öffnungszeiten</h3><div class="hrow"><span>Mo – Fr</span><b>09:00 – 19:00</b></div><div class="hrow"><span>Samstag</span><b>09:00 – 16:00</b></div><div class="hrow"><span>Sonntag</span><b>geschlossen</b></div></div>
+  <div class="box"><h3>Besuch uns</h3><p>BELLE Studio<br>Musterstrasse 1, 8400 Winterthur<br>Telefon 044 000 00 00</p><a href="#buchen" class="btn btn-main">Online buchen</a></div>
+</div></section>
+<section id="buchen"><div class="wrap">
+  <div class="sec-head"><div class="kick">Termin buchen</div><h2>Wähle deinen Termin</h2><p>Tag anklicken, freie Uhrzeit und Leistung wählen – fertig.</p></div>
+  <div class="booking">
+    <div class="cal-head"><h3 id="calTitle"></h3><div class="cal-nav"><button id="prevM" aria-label="Vorheriger Monat">‹</button><button id="nextM" aria-label="Nächster Monat">›</button></div></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="slots" id="slots"><p class="hint">Bitte zuerst einen Tag im Kalender wählen.</p></div>
+    <div class="confirm" id="confirm" role="status" hidden></div>
+  </div>
+</div></section>
+<section class="cta alt"><div class="wrap"><h2>Zeit für ein bisschen Selfcare.</h2><a href="#buchen" class="btn btn-main">Termin buchen</a></div></section>
+</main>
+<footer><div class="wrap"><span class="logo">BELLE <b>Studio</b></span>Demo-Webseite von Drini IT Solutions. <a href="../datenschutz.html">Datenschutz</a></div></footer>
+<script>window.KALENDER = {"zeiten": ["09:00", "09:45", "10:30", "11:15", "13:00", "13:45", "14:30", "15:15", "16:00", "16:45", "17:30"], "zu": [0], "sa": "15:00", "leistungen": ["Augenbrauen: Zupfen & Formen", "Augenbrauen: Färben", "Augenbrauen: Browlifting", "Augenbrauen: Microblading", "Wimpern: Wimpernlifting", "Wimpern: Lifting & Färben", "Wimpern: Extensions (Neu)", "Wimpern: Auffüllen", "Gesicht: Klassisches Facial", "Gesicht: Tiefenreinigung", "Gesicht: Peeling", "Gesicht: Anti-Aging"]};</script>
+<script src="demo.js"></script>
+</body>
+</html>

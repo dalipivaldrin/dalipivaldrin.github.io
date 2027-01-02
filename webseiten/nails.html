@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMIÈRE Nails – Nagelstudio (Demo)</title>
+<meta name="description" content="Demo-Webseite für einen erfundenen Betrieb: Nagelstudio. Gestaltet von Drini IT Solutions.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="demo.css">
+<style>:root{--bg:#fffdfc;--panel:#fbf3f1;--line:#f0e3df;--text:#2e2420;--muted:#786862;--accent:#d98a8a;--accent-dk:#a84f4f;--off:#d2c5c0;--grad:linear-gradient(145deg,#fbe4e1,#f6d3ce);--shadow:rgba(217,138,138,.18);--head:Georgia,"Times New Roman",serif;--hw:400;--pill:999px;--radius:14px;--big:30px}</style>
+</head>
+<body>
+<div class="demo-ribbon">Demo für einen erfundenen Betrieb, gestaltet von Drini IT Solutions. <a href="../index.html">Zurück zu meinen Projekten</a></div>
+<header><div class="wrap"><nav>
+  <a href="#top" class="logo">LUMIÈRE <b>Nails</b></a>
+  <div class="nav-links" id="menu"><a href="#leistungen">Leistungen</a><a href="#warum">Über uns</a><a href="#info">Öffnungszeiten</a><a href="#buchen" class="book">Termin buchen</a></div>
+  <button class="menu-btn" id="mbtn" aria-label="Menü" aria-expanded="false" aria-controls="menu">☰</button>
+</nav></div></header>
+<main>
+<section id="top"><div class="wrap hero">
+  <div><div class="kick">Nagelstudio · Winterthur</div><h1>Schöne Nägel, <em>die halten.</em></h1><p>Maniküre, Gel- und Acrylnägel und individuelles Nail-Art – in entspannter Atmosphäre und mit viel Liebe zum Detail.</p>
+  <div class="btns"><a href="#buchen" class="btn btn-main">Termin buchen</a><a href="#leistungen" class="btn">Preise ansehen</a></div></div>
+  <div class="hero-visual" aria-hidden="true">💅</div>
+</div></section>
+<section id="leistungen" class="alt"><div class="wrap">
+  <div class="sec-head"><div class="kick">Leistungen &amp; Preise</div><h2>Unsere Behandlungen</h2></div>
+  <div class="menu-grid"><div class="item"><div class="n">Maniküre klassisch<small>Pflege &amp; Form</small></div><div class="p">CHF 45</div></div><div class="item"><div class="n">Gel-Nägel (Neuset)<small>Natürlich &amp; stabil</small></div><div class="p">CHF 85</div></div><div class="item"><div class="n">Gel-Auffüllen<small>Nachbehandlung</small></div><div class="p">CHF 65</div></div><div class="item"><div class="n">Acryl-Nägel<small>Extra Länge</small></div><div class="p">CHF 95</div></div><div class="item"><div class="n">Shellac / Lack<small>Lang haltender Farblack</small></div><div class="p">CHF 50</div></div><div class="item"><div class="n">Pediküre<small>Fusspflege de luxe</small></div><div class="p">CHF 70</div></div><div class="item"><div class="n">Nail-Art<small>Pro Nagel</small></div><div class="p">CHF 5</div></div><div class="item"><div class="n">Ablösen &amp; Pflege<small>Schonend entfernen</small></div><div class="p">CHF 25</div></div></div>
+</div></section>
+<section id="warum"><div class="wrap">
+  <div class="sec-head"><div class="kick">Unser Studio</div><h2>Warum LUMIÈRE</h2></div>
+  <div class="three"><div class="feat"><div class="ic">✨</div><h3>Hygiene zuerst</h3><p>Sterilisierte Werkzeuge und frische Feilen für jeden Termin.</p></div><div class="feat"><div class="ic">🎨</div><h3>Individuell</h3><p>Von dezent bis auffällig – wir setzen deine Wünsche um.</p></div><div class="feat"><div class="ic">🕊️</div><h3>Zeit für dich</h3><p>Entspannte Atmosphäre, kein Stress, kein Zeitdruck.</p></div></div>
+</div></section>
+<section id="info" class="alt"><div class="wrap info">
+  <div class="box"><h3>Öffnungszeiten</h3><div class="hrow"><span>Mo – Fr</span><b>09:00 – 19:00</b></div><div class="hrow"><span>Samstag</span><b>09:00 – 16:00</b></div><div class="hrow"><span>Sonntag</span><b>geschlossen</b></div></div>
+  <div class="box"><h3>Besuch uns</h3><p>LUMIÈRE Nails<br>Musterstrasse 1, 8400 Winterthur<br>Telefon 044 000 00 00</p><a href="#buchen" class="btn btn-main">Online buchen</a></div>
+</div></section>
+<section id="buchen"><div class="wrap">
+  <div class="sec-head"><div class="kick">Termin buchen</div><h2>Wähle deinen Termin</h2><p>Tag anklicken, freie Uhrzeit und Leistung wählen – fertig.</p></div>
+  <div class="booking">
+    <div class="cal-head"><h3 id="calTitle"></h3><div class="cal-nav"><button id="prevM" aria-label="Vorheriger Monat">‹</button><button id="nextM" aria-label="Nächster Monat">›</button></div></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="slots" id="slots"><p class="hint">Bitte zuerst einen Tag im Kalender wählen.</p></div>
+    <div class="confirm" id="confirm" role="status" hidden></div>
+  </div>
+</div></section>
+<section class="cta alt"><div class="wrap"><h2>Zeit, dich verwöhnen zu lassen.</h2><a href="#buchen" class="btn btn-main">Termin buchen</a></div></section>
+</main>
+<footer><div class="wrap"><span class="logo">LUMIÈRE <b>Nails</b></span>Demo-Webseite von Drini IT Solutions. <a href="../datenschutz.html">Datenschutz</a></div></footer>
+<script>window.KALENDER = {"zeiten": ["09:00", "09:45", "10:30", "11:15", "13:00", "13:45", "14:30", "15:15", "16:00", "16:45", "17:30"], "zu": [0], "sa": "15:00", "leistungen": ["Maniküre klassisch", "Gel-Nägel (Neuset)", "Gel-Auffüllen", "Acryl-Nägel", "Shellac / Lack", "Pediküre", "Nail-Art", "Ablösen & Pflege"]};</script>
+<script src="demo.js"></script>
+</body>
+</html>

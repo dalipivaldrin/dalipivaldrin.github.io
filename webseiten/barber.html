@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KLYR – Herrencoiffeur &amp; Barber (Demo)</title>
+<meta name="description" content="Demo-Webseite für einen erfundenen Betrieb: Herrencoiffeur &amp; Barber. Gestaltet von Drini IT Solutions.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="demo.css">
+<style>:root{--bg:#fff;--panel:#f6f5f2;--line:#e6e4df;--text:#17150f;--muted:#64625d;--accent:#b4892c;--accent-dk:#85621a;--off:#c9c2b5;--grad:linear-gradient(145deg,#faf8f3,#e7e4dd);--shadow:rgba(180,137,44,.14);--head:"Helvetica Neue",Arial,sans-serif;--hw:800;--tt:uppercase;--em:normal;--pill:4px;--radius:4px;--big:4px}</style>
+</head>
+<body>
+<div class="demo-ribbon">Demo für einen erfundenen Betrieb, gestaltet von Drini IT Solutions. <a href="../index.html">Zurück zu meinen Projekten</a></div>
+<header><div class="wrap"><nav>
+  <a href="#top" class="logo">KL<b>Y</b>R</a>
+  <div class="nav-links" id="menu"><a href="#leistungen">Leistungen</a><a href="#warum">Über uns</a><a href="#info">Öffnungszeiten</a><a href="#buchen" class="book">Termin buchen</a></div>
+  <button class="menu-btn" id="mbtn" aria-label="Menü" aria-expanded="false" aria-controls="menu">☰</button>
+</nav></div></header>
+<main>
+<section id="top"><div class="wrap hero">
+  <div><div class="kick">Herrencoiffeur &amp; Barber · Winterthur</div><h1>Dein Schnitt. <em>Deine Zeit.</em></h1><p>Präzise Haarschnitte, saubere Fades und klassische Bartpflege. Wähle deinen Termin und buche in 30 Sekunden online.</p>
+  <div class="btns"><a href="#buchen" class="btn btn-main">Termin buchen</a><a href="#leistungen" class="btn">Preise ansehen</a></div></div>
+  <div class="hero-visual" aria-hidden="true"><span class="emblem">K</span></div>
+</div></section>
+<section id="leistungen" class="alt"><div class="wrap">
+  <div class="sec-head"><div class="kick">Leistungen &amp; Preise</div><h2>Was wir können</h2></div>
+  <div class="menu-grid"><div class="item"><div class="n">Herrenschnitt<small>Waschen, Schneiden, Styling</small></div><div class="p">CHF 45</div></div><div class="item"><div class="n">Fade / Skin Fade<small>Saubere Übergänge</small></div><div class="p">CHF 50</div></div><div class="item"><div class="n">Bart trimmen<small>Konturen &amp; Pflege</small></div><div class="p">CHF 25</div></div><div class="item"><div class="n">Schnitt + Bart<small>Das Komplettpaket</small></div><div class="p">CHF 65</div></div><div class="item"><div class="n">Kinderschnitt<small>Bis 12 Jahre</small></div><div class="p">CHF 30</div></div><div class="item"><div class="n">Rasur (heiss)<small>Klassische Nassrasur</small></div><div class="p">CHF 35</div></div></div>
+</div></section>
+<section id="warum"><div class="wrap">
+  <div class="sec-head"><div class="kick">Das Team</div><h2>Unsere Barber</h2></div>
+  <div class="three team"><div class="feat"><div class="av">A</div><h3>Ardit</h3><p>Founder</p></div><div class="feat"><div class="av">L</div><h3>Liridon</h3><p>Senior Barber</p></div><div class="feat"><div class="av">M</div><h3>Marko</h3><p>Barber</p></div><div class="feat"><div class="av">D</div><h3>Deon</h3><p>Barber</p></div></div>
+</div></section>
+<section id="info" class="alt"><div class="wrap info">
+  <div class="box"><h3>Öffnungszeiten</h3><div class="hrow"><span>Montag</span><b>geschlossen</b></div><div class="hrow"><span>Di – Fr</span><b>09:00 – 19:00</b></div><div class="hrow"><span>Samstag</span><b>08:00 – 17:00</b></div><div class="hrow"><span>Sonntag</span><b>geschlossen</b></div></div>
+  <div class="box"><h3>Besuch uns</h3><p>KLYR<br>Musterstrasse 1, 8400 Winterthur<br>Telefon 044 000 00 00</p><a href="#buchen" class="btn btn-main">Online buchen</a></div>
+</div></section>
+<section id="buchen"><div class="wrap">
+  <div class="sec-head"><div class="kick">Termin buchen</div><h2>Wähle deinen Termin</h2><p>Tag anklicken, freie Uhrzeit und Leistung wählen – fertig.</p></div>
+  <div class="booking">
+    <div class="cal-head"><h3 id="calTitle"></h3><div class="cal-nav"><button id="prevM" aria-label="Vorheriger Monat">‹</button><button id="nextM" aria-label="Nächster Monat">›</button></div></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="slots" id="slots"><p class="hint">Bitte zuerst einen Tag im Kalender wählen.</p></div>
+    <div class="confirm" id="confirm" role="status" hidden></div>
+  </div>
+</div></section>
+<section class="cta alt"><div class="wrap"><h2>Bereit für den nächsten Schnitt?</h2><a href="#buchen" class="btn btn-main">Termin buchen</a></div></section>
+</main>
+<footer><div class="wrap"><span class="logo">KL<b>Y</b>R</span>Demo-Webseite von Drini IT Solutions. <a href="../datenschutz.html">Datenschutz</a></div></footer>
+<script>window.KALENDER = {"zeiten": ["09:00", "09:45", "10:30", "11:15", "13:00", "13:45", "14:30", "15:15", "16:00", "16:45", "17:30"], "zu": [0, 1], "sa": "16:30", "leistungen": ["Herrenschnitt", "Fade / Skin Fade", "Bart trimmen", "Schnitt + Bart", "Kinderschnitt", "Rasur (heiss)"]};</script>
+<script src="demo.js"></script>
+</body>
+</html>

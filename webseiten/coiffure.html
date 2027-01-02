@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAISON Coiffure – Damen-Coiffure (Demo)</title>
+<meta name="description" content="Demo-Webseite für einen erfundenen Betrieb: Damen-Coiffure. Gestaltet von Drini IT Solutions.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="demo.css">
+<style>:root{--bg:#fbfdfc;--panel:#eef5f1;--line:#dcebe4;--text:#15251f;--muted:#566a62;--accent:#0f766e;--accent-dk:#0b5d57;--off:#b5c6be;--grad:linear-gradient(145deg,#d7ebe3,#bfe0d4);--shadow:rgba(15,118,110,.18);--head:Georgia,"Times New Roman",serif;--hw:400;--pill:999px;--radius:14px;--big:30px}</style>
+</head>
+<body>
+<div class="demo-ribbon">Demo für einen erfundenen Betrieb, gestaltet von Drini IT Solutions. <a href="../index.html">Zurück zu meinen Projekten</a></div>
+<header><div class="wrap"><nav>
+  <a href="#top" class="logo">MAISON <b>Coiffure</b></a>
+  <div class="nav-links" id="menu"><a href="#leistungen">Leistungen</a><a href="#warum">Über uns</a><a href="#info">Öffnungszeiten</a><a href="#buchen" class="book">Termin buchen</a></div>
+  <button class="menu-btn" id="mbtn" aria-label="Menü" aria-expanded="false" aria-controls="menu">☰</button>
+</nav></div></header>
+<main>
+<section id="top"><div class="wrap hero">
+  <div><div class="kick">Damen-Coiffure · Winterthur</div><h1>Dein Haar, <em>dein Auftritt.</em></h1><p>Schnitt, Farbe, Balayage und festliche Hochsteckfrisuren – mit Beratung, die zu dir und deinem Alltag passt.</p>
+  <div class="btns"><a href="#buchen" class="btn btn-main">Termin buchen</a><a href="#leistungen" class="btn">Preise ansehen</a></div></div>
+  <div class="hero-visual" aria-hidden="true">💇‍♀️</div>
+</div></section>
+<section id="leistungen" class="alt"><div class="wrap">
+  <div class="sec-head"><div class="kick">Leistungen &amp; Preise</div><h2>Unser Angebot</h2></div>
+  <div class="menu-grid"><div class="item"><div class="n">Waschen, Schneiden, Föhnen<small>Der Klassiker</small></div><div class="p">CHF 85</div></div><div class="item"><div class="n">Schneiden &amp; Föhnen<small>Ohne Waschen</small></div><div class="p">CHF 70</div></div><div class="item"><div class="n">Coloration<small>Ganzkopf-Farbe</small></div><div class="p">CHF 110</div></div><div class="item"><div class="n">Strähnen / Balayage<small>Natürliche Highlights</small></div><div class="p">CHF 160</div></div><div class="item"><div class="n">Dauerwelle<small>Für mehr Volumen</small></div><div class="p">CHF 130</div></div><div class="item"><div class="n">Hochsteckfrisur<small>Für besondere Anlässe</small></div><div class="p">CHF 95</div></div><div class="item"><div class="n">Haarkur / Treatment<small>Intensivpflege</small></div><div class="p">CHF 35</div></div><div class="item"><div class="n">Kinderschnitt<small>Bis 12 Jahre</small></div><div class="p">CHF 40</div></div></div>
+</div></section>
+<section id="warum"><div class="wrap">
+  <div class="sec-head"><div class="kick">Unser Salon</div><h2>Warum MAISON</h2></div>
+  <div class="three"><div class="feat"><div class="ic">💬</div><h3>Beratung zuerst</h3><p>Wir hören zu und finden den Look, der zu dir passt.</p></div><div class="feat"><div class="ic">🌿</div><h3>Schonende Produkte</h3><p>Hochwertige, haarfreundliche Marken für gesundes Haar.</p></div><div class="feat"><div class="ic">💚</div><h3>Zeit für dich</h3><p>Entspannte Atmosphäre, ganz ohne Hektik.</p></div></div>
+</div></section>
+<section id="info" class="alt"><div class="wrap info">
+  <div class="box"><h3>Öffnungszeiten</h3><div class="hrow"><span>Montag</span><b>geschlossen</b></div><div class="hrow"><span>Di – Fr</span><b>09:00 – 19:00</b></div><div class="hrow"><span>Samstag</span><b>08:00 – 16:00</b></div><div class="hrow"><span>Sonntag</span><b>geschlossen</b></div></div>
+  <div class="box"><h3>Besuch uns</h3><p>MAISON Coiffure<br>Musterstrasse 1, 8400 Winterthur<br>Telefon 044 000 00 00</p><a href="#buchen" class="btn btn-main">Online buchen</a></div>
+</div></section>
+<section id="buchen"><div class="wrap">
+  <div class="sec-head"><div class="kick">Termin buchen</div><h2>Wähle deinen Termin</h2><p>Tag anklicken, freie Uhrzeit und Leistung wählen – fertig.</p></div>
+  <div class="booking">
+    <div class="cal-head"><h3 id="calTitle"></h3><div class="cal-nav"><button id="prevM" aria-label="Vorheriger Monat">‹</button><button id="nextM" aria-label="Nächster Monat">›</button></div></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="slots" id="slots"><p class="hint">Bitte zuerst einen Tag im Kalender wählen.</p></div>
+    <div class="confirm" id="confirm" role="status" hidden></div>
+  </div>
+</div></section>
+<section class="cta alt"><div class="wrap"><h2>Zeit für einen frischen Look.</h2><a href="#buchen" class="btn btn-main">Termin buchen</a></div></section>
+</main>
+<footer><div class="wrap"><span class="logo">MAISON <b>Coiffure</b></span>Demo-Webseite von Drini IT Solutions. <a href="../datenschutz.html">Datenschutz</a></div></footer>
+<script>window.KALENDER = {"zeiten": ["09:00", "09:45", "10:30", "11:15", "13:00", "13:45", "14:30", "15:15", "16:00", "16:45", "17:30"], "zu": [0, 1], "sa": "15:00", "leistungen": ["Waschen, Schneiden, Föhnen", "Schneiden & Föhnen", "Coloration", "Strähnen / Balayage", "Dauerwelle", "Hochsteckfrisur", "Haarkur / Treatment", "Kinderschnitt"]};</script>
+<script src="demo.js"></script>
+</body>
+</html>

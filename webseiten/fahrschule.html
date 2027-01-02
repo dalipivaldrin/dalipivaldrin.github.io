@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRIVE Fahrschule – Fahrschule (Demo)</title>
+<meta name="description" content="Demo-Webseite für einen erfundenen Betrieb: Fahrschule. Gestaltet von Drini IT Solutions.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="demo.css">
+<style>:root{--bg:#fff;--panel:#f3f6fb;--line:#e1e8f1;--text:#16202e;--muted:#5a6676;--accent:#2563eb;--accent-dk:#1d4ed8;--off:#b9c3d0;--grad:linear-gradient(145deg,#dbe6fb,#c3d6f7);--shadow:rgba(37,99,235,.18);--head:inherit;--hw:800;--em:normal;--pill:999px;--radius:12px;--big:24px}</style>
+</head>
+<body>
+<div class="demo-ribbon">Demo für einen erfundenen Betrieb, gestaltet von Drini IT Solutions. <a href="../index.html">Zurück zu meinen Projekten</a></div>
+<header><div class="wrap"><nav>
+  <a href="#top" class="logo">DRIVE <b>Fahrschule</b></a>
+  <div class="nav-links" id="menu"><a href="#leistungen">Leistungen</a><a href="#warum">Über uns</a><a href="#info">Öffnungszeiten</a><a href="#buchen" class="book">Lektion buchen</a></div>
+  <button class="menu-btn" id="mbtn" aria-label="Menü" aria-expanded="false" aria-controls="menu">☰</button>
+</nav></div></header>
+<main>
+<section id="top"><div class="wrap hero">
+  <div><div class="kick">Fahrschule · Winterthur &amp; Umgebung</div><h1>Sicher zum <em>Führerausweis.</em></h1><p>Fahrstunden Kategorie B, Nothelferkurs und VKU – geduldig und flexibel. Buche deine erste Lektion direkt online.</p>
+  <div class="btns"><a href="#buchen" class="btn btn-main">Lektion buchen</a><a href="#leistungen" class="btn">Preise ansehen</a></div></div>
+  <div class="hero-visual" aria-hidden="true">🚗</div>
+</div></section>
+<section id="leistungen" class="alt"><div class="wrap">
+  <div class="sec-head"><div class="kick">Leistungen &amp; Preise</div><h2>Dein Weg zum Ausweis</h2></div>
+  <div class="three"><div class="card"><div class="ic">🚗</div><h3>Fahrstunden Kat. B</h3><p>45-Minuten-Lektionen im modernen Schulfahrzeug.</p><div class="p">CHF 95 / Lektion</div></div><div class="card"><div class="ic">⛑️</div><h3>Nothelferkurs</h3><p>Pflichtkurs für den Lernfahrausweis – an einem Wochenende.</p><div class="p">CHF 120</div></div><div class="card"><div class="ic">📘</div><h3>Verkehrskunde (VKU)</h3><p>Der vorgeschriebene Kurs, kompakt und verständlich.</p><div class="p">CHF 180</div></div><div class="card"><div class="ic">🅿️</div><h3>Manöver &amp; Autobahn</h3><p>Gezieltes Training für die kniffligen Prüfungsteile.</p><div class="p">CHF 95 / Lektion</div></div><div class="card"><div class="ic">✅</div><h3>Prüfungsbegleitung</h3><p>Fahrzeug und Betreuung für die praktische Prüfung.</p><div class="p">CHF 150</div></div><div class="card"><div class="ic">🎁</div><h3>Probelektion</h3><p>Lern mich und das Fahrzeug unverbindlich kennen.</p><div class="p">CHF 60</div></div></div>
+</div></section>
+<section id="warum"><div class="wrap">
+  <div class="sec-head"><div class="kick">Warum DRIVE</div><h2>Entspannt lernen, sicher bestehen</h2></div>
+  <div class="three"><div class="feat"><div class="ic">🧘</div><h3>Geduldig</h3><p>Kein Stress, kein Anschreien – dein Tempo zählt.</p></div><div class="feat"><div class="ic">📅</div><h3>Flexibel</h3><p>Termine auch abends und samstags, online buchbar.</p></div><div class="feat"><div class="ic">🏆</div><h3>Gut vorbereitet</h3><p>Strukturierte Ausbildung bis zur bestandenen Prüfung.</p></div></div>
+</div></section>
+<section id="info" class="alt"><div class="wrap info">
+  <div class="box"><h3>Öffnungszeiten</h3><div class="hrow"><span>Mo – Fr</span><b>07:00 – 20:00</b></div><div class="hrow"><span>Samstag</span><b>08:00 – 16:00</b></div><div class="hrow"><span>Sonntag</span><b>nach Absprache</b></div></div>
+  <div class="box"><h3>Besuch uns</h3><p>DRIVE Fahrschule<br>Musterstrasse 1, 8400 Winterthur<br>Telefon 044 000 00 00</p><a href="#buchen" class="btn btn-main">Online buchen</a></div>
+</div></section>
+<section id="buchen"><div class="wrap">
+  <div class="sec-head"><div class="kick">Lektion buchen</div><h2>Wähle deinen Termin</h2><p>Tag anklicken, freie Uhrzeit und Leistung wählen – fertig.</p></div>
+  <div class="booking">
+    <div class="cal-head"><h3 id="calTitle"></h3><div class="cal-nav"><button id="prevM" aria-label="Vorheriger Monat">‹</button><button id="nextM" aria-label="Nächster Monat">›</button></div></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="slots" id="slots"><p class="hint">Bitte zuerst einen Tag im Kalender wählen.</p></div>
+    <div class="confirm" id="confirm" role="status" hidden></div>
+  </div>
+</div></section>
+<section class="cta alt"><div class="wrap"><h2>Bereit für die erste Fahrstunde?</h2><a href="#buchen" class="btn btn-main">Lektion buchen</a></div></section>
+</main>
+<footer><div class="wrap"><span class="logo">DRIVE <b>Fahrschule</b></span>Demo-Webseite von Drini IT Solutions. <a href="../datenschutz.html">Datenschutz</a></div></footer>
+<script>window.KALENDER = {"zeiten": ["08:00", "09:00", "10:00", "11:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00"], "zu": [0], "sa": "15:30", "leistungen": ["Fahrstunden Kat. B", "Nothelferkurs", "Verkehrskunde (VKU)", "Manöver & Autobahn", "Prüfungsbegleitung", "Probelektion"]};</script>
+<script src="demo.js"></script>
+</body>
+</html>
