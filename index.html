@@ -11,14 +11,17 @@
 </head>
 <body>
 <header class="innen">
-  <nav class="leiste" aria-label="Hauptnavigation"><a href="#projekte">Projekte</a><a href="#spiele">Spiele</a><a href="#kontakt">Kontakt</a><a href="https://github.com/dalipivaldrin">GitHub</a></nav>
+  <nav class="leiste" aria-label="Hauptnavigation"><a href="#projekte">Projekte</a><a href="#kontakt">Kontakt</a><a href="https://github.com/dalipivaldrin">GitHub</a></nav>
   <div class="auftakt">
     <h1><span>Valdrin</span> <span>Dalipi</span></h1>
     <p>Ich studiere Wirtschaftsinformatik an der ZHAW mit Schwerpunkt Data Science und baue eigene Software, vom Sprachassistenten bis zur Lern-App.</p>
   </div>
 </header>
 <main>
-<section class="schau" id="projekte"><div class="innen">
+<div class="filter" id="projekte"><div class="innen" role="group" aria-label="Projekte filtern">
+  <button type="button" data-filter="alle" aria-pressed="true">Alle</button><button type="button" data-filter="webseiten" aria-pressed="false">Webseiten</button><button type="button" data-filter="spiele" aria-pressed="false">Spiele</button><button type="button" data-filter="apps" aria-pressed="false">Apps</button><button type="button" data-filter="daten" aria-pressed="false">Daten &amp; KI</button>
+</div></div>
+<section class="schau" data-art="webseiten"><div class="innen">
   <div class="kopf">
     <h2><a href="webseiten/index.html">Drini IT Solutions</a></h2>
     <div><p>Moderne Webseiten für kleine Betriebe. Fünf Beispiele mit Terminkalender zum Ausprobieren.</p>
@@ -32,7 +35,7 @@
     <li><a href="webseiten/fahrschule.html"><img src="bilder/fahrschule.webp" width="624" height="1280" alt="" loading="lazy"><span>Fahrschule</span></a></li>
   </ul>
 </div></section>
-<section class="spiele" id="spiele"><div class="innen">
+<section class="spiele" data-art="spiele"><div class="innen">
   <h2>Spiele</h2>
   <ul>
     <li><a class="bild" href="https://dalipivaldrin.github.io/kai-stadtmissionen/" aria-label="Kai – Stadtmissionen spielen"><img src="bilder/kai.webp" width="1200" height="640" alt="Szene aus dem Spiel Kai – Stadtmissionen" loading="lazy"></a>
@@ -46,21 +49,21 @@
   </ul>
 </div></section>
 <section class="weitere" id="weitere"><div class="innen">
-  <h2>Weitere Projekte</h2>
+  <h2 id="listentitel">Weitere Projekte</h2>
   <ul class="liste">
-    <li><h3>Tagesfunke</h3><div>
+    <li data-art="apps"><h3>Tagesfunke</h3><div>
       <p>Widget für den iPhone-Sperrbildschirm mit rund 1000 Sprüchen in zwölf Sprachen.</p><p class="tech">JavaScript, Scriptable</p>
       <p class="wege"><a href="https://dalipivaldrin.github.io/tagesfunke/">Webseite öffnen</a><a href="https://github.com/dalipivaldrin/tagesfunke" aria-label="Tagesfunke: Code auf GitHub">Code auf GitHub</a></p></div></li>
-    <li><h3>StudyStreak</h3><div>
+    <li data-art="apps"><h3>StudyStreak</h3><div>
       <p>Web-App, mit der Studierende ihre Lernzeit schnell erfassen.</p><p class="tech">SvelteKit, MongoDB</p>
       <p class="wege"><a href="studystreak.html">Demo ausprobieren</a><a href="https://github.com/dalipivaldrin/studystreak" aria-label="StudyStreak: Code auf GitHub">Code auf GitHub</a></p></div></li>
-    <li><h3>Helpdesk-Ticketsystem</h3><div>
+    <li data-art="apps"><h3>Helpdesk-Ticketsystem</h3><div>
       <p>Kleines Ticketsystem für den 1st-Level-Support, das komplett im Browser läuft.</p><p class="tech">JavaScript</p>
       <p class="wege"><a href="https://dalipivaldrin.github.io/helpdesk-ticketsystem/">Demo ausprobieren</a><a href="https://github.com/dalipivaldrin/helpdesk-ticketsystem" aria-label="Helpdesk-Ticketsystem: Code auf GitHub">Code auf GitHub</a></p></div></li>
-    <li><h3>Crypto-Bot-Backtest-Studie</h3><div>
+    <li data-art="daten"><h3>Crypto-Bot-Backtest-Studie</h3><div>
       <p>Untersuchung von Krypto-Trading-Bots mit Hypothesen, Train/Test-Split und Auswertung.</p><p class="tech">Python, Freqtrade</p>
       <p class="wege"><a href="https://github.com/dalipivaldrin/crypto-bot-backtest-study" aria-label="Crypto-Bot-Backtest-Studie: Code auf GitHub">Code auf GitHub</a></p></div></li>
-    <li><h3>Jarvis</h3><div>
+    <li data-art="daten"><h3>Jarvis</h3><div>
       <p>Persönlicher KI-Sprachassistent für macOS. Er steuert den Mac, führt Notizen und hat ein Gedächtnis.</p><p class="tech">Python, Claude API</p>
       <p class="wege"><a href="https://github.com/dalipivaldrin/jarvis" aria-label="Jarvis: Code auf GitHub">Code auf GitHub</a></p></div></li>
   </ul>
@@ -106,6 +109,22 @@ $('formular').addEventListener('submit', async e => {
     f.reset(); $('status').textContent = 'Vielen Dank, Ihre Nachricht ist angekommen.';
   } catch { $('status').textContent = 'Das hat nicht geklappt. Bitte versuchen Sie es später nochmals.'; }
   $('senden').disabled = false;
+});
+}
+</script>
+<script>
+// Projektfilter
+{
+const leiste = document.getElementById('projekte'), liste = document.getElementById('weitere'), titel = document.getElementById('listentitel');
+leiste.addEventListener('click', e => {
+  const knopf = e.target.closest('button'); if (!knopf) return;
+  const art = knopf.dataset.filter;
+  leiste.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === knopf));
+  document.querySelectorAll('[data-art]').forEach(x => x.hidden = art !== 'alle' && x.dataset.art !== art);
+  liste.hidden = !liste.querySelector('li:not([hidden])');
+  titel.textContent = art === 'alle' ? 'Weitere Projekte' : knopf.textContent;
+  const oben = leiste.nextElementSibling.parentElement.getBoundingClientRect().top + scrollY;
+  if (scrollY > oben) scrollTo({ top: oben, behavior: 'instant' });
 });
 }
 </script>

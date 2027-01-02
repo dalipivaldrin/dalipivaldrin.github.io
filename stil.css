@@ -15,6 +15,13 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 h1{font-size:clamp(4.3rem,19.5vw,15.5rem);line-height:.88;letter-spacing:-.035em;margin-left:-.03em}
 h1 span{display:block}
 .auftakt p{font-size:clamp(1.15rem,1.9vw,1.45rem);line-height:1.55;max-width:33em;margin-top:clamp(36px,5vw,64px);color:var(--sanft)}
+[hidden]{display:none!important}
+.filter{position:sticky;top:0;z-index:5;background:var(--gruen);border-block:1px solid var(--linie)}
+.filter .innen{display:flex;gap:clamp(18px,3vw,40px);overflow-x:auto;scrollbar-width:none}
+.filter .innen::-webkit-scrollbar{display:none}
+.filter button{flex:none;padding:17px 0 15px;border:0;border-bottom:2px solid transparent;background:none;color:var(--sanft);font:500 1.0625rem/1.4 Hanken,system-ui,sans-serif;cursor:pointer}
+.filter button:hover{color:var(--hell)}.filter button[aria-pressed=true]{color:var(--hell);border-color:var(--hell)}
+.filter button:focus-visible{outline-offset:-3px}
 .schau{background:var(--tief);padding-block:clamp(64px,9vw,130px);overflow:hidden}
 h2{font-size:clamp(2.5rem,6.2vw,5rem);line-height:1.02;letter-spacing:-.025em}
 h2 a{text-decoration:none}h2 a:hover{text-decoration:underline}
