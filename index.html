@@ -82,7 +82,8 @@ footer a{display:inline-block;padding:6px 0}
 
 <section id="kontakt">
   <h2>Kontakt</h2>
-  <p id="hinweis">Fragen zu einem Projekt? Schreib mir eine Nachricht oder ruf mich an: <a href="tel:+41789089505" style="white-space:nowrap">078 908 95 05</a></p>
+  <p id="hinweis">Haben Sie Fragen zu einem Projekt? Schreiben Sie mir gerne eine Nachricht.</p>
+  <p>Bei dringenden Anliegen erreichen Sie mich telefonisch unter <a href="tel:+41789089505" style="white-space:nowrap">078 908 95 05</a>, Montag bis Samstag von 08:00 bis 20:00 Uhr.</p>
   <form id="formular">
     <label for="name">Name</label>
     <input id="name" name="name" autocomplete="name" maxlength="80" required>
@@ -93,7 +94,7 @@ footer a{display:inline-block;padding:6px 0}
     <div class="falle" aria-hidden="true"><input type="checkbox" name="botcheck" tabindex="-1"></div>
     <button class="btn main" id="senden">Nachricht senden</button>
     <p id="status" role="status"></p>
-    <p class="klein">Was mit deinen Angaben passiert, steht im <a href="datenschutz.html">Datenschutz</a>.</p>
+    <p class="klein">Was mit Ihren Angaben passiert, steht im <a href="datenschutz.html">Datenschutz</a>.</p>
   </form>
 </section>
 
@@ -116,8 +117,8 @@ $('formular').addEventListener('submit', async e => {
       body: JSON.stringify({ ...d, access_key: FORM_KEY, subject: 'Nachricht über deine Webseite', from_name: 'Projekt-Webseite' }) });
     const a = await r.json();
     if (!r.ok || !a.success) throw 0;
-    f.reset(); $('status').textContent = 'Danke, deine Nachricht ist angekommen.';
-  } catch { $('status').textContent = 'Das hat nicht geklappt. Versuch es später nochmals.'; }
+    f.reset(); $('status').textContent = 'Vielen Dank, Ihre Nachricht ist angekommen.';
+  } catch { $('status').textContent = 'Das hat nicht geklappt. Bitte versuchen Sie es später nochmals.'; }
   $('senden').disabled = false;
 });
 }
