@@ -93,7 +93,7 @@ footer a{display:inline-block;padding:6px 0}
 </section>
 
 </main>
-<footer>Telefon: <a href="tel:+41789089505">078 908 95 05</a><br>© 2027 Valdrin Dalipi · <a href="datenschutz.html">Datenschutz</a></footer>
+<footer>© 2027 Valdrin Dalipi · <a href="datenschutz.html">Datenschutz</a></footer>
 </div>
 <script>
 // Kontaktformular: Web3Forms schickt die Nachricht per E-Mail weiter. Der Schlüssel ist öffentlich gedacht.
@@ -112,7 +112,7 @@ $('formular').addEventListener('submit', async e => {
     const a = await r.json();
     if (!r.ok || !a.success) throw 0;
     f.reset(); $('status').textContent = 'Danke, deine Nachricht ist angekommen.';
-  } catch { $('status').textContent = 'Das hat nicht geklappt. Versuch es nochmals oder ruf mich an: 078 908 95 05.'; }
+  } catch { $('status').textContent = 'Das hat nicht geklappt. Versuch es später nochmals.'; }
   $('senden').disabled = false;
 });
 }
